@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MBTI 64 型人格测试</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-blob b1"></div>
+  <div class="bg-blob b2"></div>
+
+  <main id="app">
+    <!-- 首页 -->
+    <section id="view-home" class="view active">
+      <div class="hero card">
+        <div class="badge">MBTI · 64 型细分</div>
+        <h1>探索更立体的你</h1>
+        <p class="lead">
+          在经典 MBTI 四个维度（E/I、S/N、T/F、J/P）之上，加入
+          <b>身份认同（A 自信型 / T 敏感型）</b>与
+          <b>动力来源（D 成就驱动 / M 意义驱动）</b>两个维度，
+          细分出 <b>16 × 4 = 64</b> 种人格类型。
+        </p>
+        <ul class="feature-list">
+          <li><span>📝</span>52 道题，约 8–10 分钟</li>
+          <li><span>🧭</span>人格介绍与性格特点</li>
+          <li><span>🌿</span>专属情绪改善方法</li>
+          <li><span>💼</span>匹配的推荐职业</li>
+        </ul>
+        <div class="btn-row">
+          <button class="btn primary" id="btn-start">开始测试</button>
+          <button class="btn ghost" id="btn-resume" hidden>继续上次进度</button>
+          <button class="btn ghost" id="btn-gallery">浏览全部 64 型</button>
+        </div>
+        <p class="tip">请凭第一直觉作答，选择「平时的你」而不是「理想中的你」。</p>
+      </div>
+    </section>
+
+    <!-- 答题页 -->
+    <section id="view-quiz" class="view">
+      <div class="card quiz-card">
+        <div class="quiz-top">
+          <button class="link-btn" id="btn-quit">← 返回首页</button>
+          <span id="progress-text">1 / 52</span>
+        </div>
+        <div class="progress"><div class="progress-bar" id="progress-bar"></div></div>
+
+        <div class="question-wrap">
+          <div class="q-index" id="q-index">Q1</div>
+          <h2 class="q-text" id="q-text">题目</h2>
+        </div>
+
+        <div class="scale" id="scale">
+          <span class="scale-label left">不同意</span>
+          <div class="scale-options" id="scale-options"></div>
+          <span class="scale-label right">同意</span>
+        </div>
+
+        <div class="quiz-nav">
+          <button class="btn ghost small" id="btn-prev">上一题</button>
+          <button class="btn primary small" id="btn-next" disabled>下一题</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 结果页 -->
+    <section id="view-result" class="view">
+      <div id="result-root"></div>
+    </section>
+
+    <!-- 64 型图鉴 -->
+    <section id="view-gallery" class="view">
+      <div class="card">
+        <div class="quiz-top">
+          <button class="link-btn" id="btn-gallery-back">← 返回首页</button>
+          <span>64 型人格图鉴</span>
+        </div>
+        <div id="gallery-root"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    本测试基于 MBTI 理论框架改编，仅供自我探索与娱乐参考，不构成心理诊断或职业决策依据。
+    如长期情绪困扰，请寻求专业心理咨询帮助。
+  </footer>
+
+  <script src="js/questions.js"></script>
+  <script src="js/types.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
